@@ -222,14 +222,23 @@ dialog::backdrop{background:#000b}
 .xp small{font-weight:600;color:var(--moss)}
 
 /* door + contact */
-.after{background:radial-gradient(circle at 50% 40%,#2b3a0b,var(--ink) 70%);color:var(--paper);text-align:center}
+.after{padding:0;text-align:left!important;background:#0b0102}
+.doorway{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(100svh,900px);position:relative;overflow:hidden;background:none;border:0;box-shadow:none;width:auto;height:auto;margin:0;perspective:none}
+.hall{position:relative;overflow:hidden;background:#240404}
+.hall .arch{position:absolute;inset:0;width:100%;height:100%}
+.hall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:conic-gradient(#e9dfd6 25%,#1b0707 0 50%,#e9dfd6 0 75%,#1b0707 0) 0 0/90px 90px;transform:perspective(380px) rotateX(62deg);transform-origin:50% 100%;opacity:.5;mask:linear-gradient(#0000,#000)}
+.hall img{position:absolute;left:50%;translate:-50% 0;bottom:0;height:min(80%,680px);width:auto;max-width:none;z-index:2;filter:drop-shadow(0 0 30px #ff2a1a66)}
+.hall::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,#0000 60%,#0b0102)}
+.offer{align-self:center;padding:60px var(--pad) 60px 8px;color:#fff;position:relative;z-index:4}
+.offer h2{font-size:clamp(2.6rem,5.6vw,5.4rem);line-height:.92;margin:0 0 26px;letter-spacing:-.04em}
+.offer h2 em{color:#ee2a1f;font-style:normal;display:block}
+.offer p{font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.65;color:#ffffffcc;max-width:560px}
+.offer .btn{background:#fff;color:#8f0a05;margin-top:26px}
+.offer small{display:block;margin-top:22px;color:#ffffffa0;max-width:420px}
+.offer small a{color:#fff;text-decoration:underline}
+.room>div{padding:60px var(--pad);text-align:center;background:var(--ink);color:var(--paper)}
+@media(max-width:760px){.doorway{grid-template-columns:1fr}.hall{height:62svh}.hall::before{background:linear-gradient(#0000 60%,#0b0102)}.offer{padding:30px var(--pad) 60px}}
 .after em{color:var(--lime)}
-.doorway{perspective:1300px;width:min(230px,60vw);height:370px;margin:50px auto 26px;background:var(--lime);box-shadow:0 0 70px #c8f16955;border:10px solid #050603;border-bottom:0}
-.door{width:100%;height:100%;border:0;background:#1d2a06;transform-origin:left;transition:transform 1.1s cubic-bezier(.6,0,.2,1);position:relative}
-.door::before,.door::after{content:"";position:absolute;left:18%;right:18%;top:10%;height:32%;border:2px solid #0007;box-shadow:inset 0 0 14px #0005}
-.door::after{top:54%}
-.door i{position:absolute;right:12%;top:49%;width:14px;height:14px;border-radius:50%;background:var(--lime)}
-.door:hover{transform:rotateY(-18deg)}
 .open .door{transform:rotateY(-105deg)}
 .room{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s .4s,visibility 0s 1.2s;visibility:hidden}
 .room>div{overflow:hidden}
@@ -413,10 +422,11 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <ol class="xp" id="xp"></ol></section>
 
 <section class="sec after" id="contact">
-<span class="pill">after dark</span>
-<h2 style="margin-top:18px">You’ve seen what I build.<br><em>Your move.</em></h2>
-<div class="doorway" id="doorway"><button class="door" id="door" aria-label="Open the door to the contact form" aria-expanded="false"><i></i></button></div>
-<button class="btn" id="knock">open the door →</button>
+<div class="doorway" id="doorway"><div class="hall"><svg class="arch" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gl" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".55"/><stop offset="1" stop-color="#2a0505" stop-opacity="0"/></radialGradient></defs><rect width="600" height="800" fill="#12000" /><rect width="600" height="800" fill="#240404"/><path d="M-30 420 V120 A330 330 0 0 1 630 120 V420" fill="#2a0505" stroke="#ff3b2a" stroke-opacity="0.9" stroke-width="7"/><path d="M62.400000000000006 428.4 V212.39999999999998 A237.6 237.6 0 0 1 537.6 212.39999999999998 V428.4" fill="#1a0303" stroke="#ff3b2a" stroke-opacity="0.8200000000000001" stroke-width="5.32"/><path d="M128.928 434.448 V278.928 A171.072 171.072 0 0 1 471.072 278.928 V434.448" fill="#2a0505" stroke="#ff3b2a" stroke-opacity="0.74" stroke-width="4.1104"/><path d="M176.82816000000003 438.80255999999997 V326.82815999999997 A123.17183999999999 123.17183999999999 0 0 1 423.17184 326.82815999999997 V438.80255999999997" fill="#1a0303" stroke="#ff3b2a" stroke-opacity="0.66" stroke-width="3.2394879999999997"/><path d="M211.3162752 441.9378432 V361.3162752 A88.6837248 88.6837248 0 0 1 388.6837248 361.3162752 V441.9378432" fill="#2a0505" stroke="#ff3b2a" stroke-opacity="0.5800000000000001" stroke-width="2.6124313599999995"/><path d="M236.147718144 444.19524710400003 V386.147718144 A63.85228185599999 63.85228185599999 0 0 1 363.852281856 386.147718144 V444.19524710400003" fill="#1a0303" stroke="#ff3b2a" stroke-opacity="0.5" stroke-width="2.1609505791999997"/><path d="M254.02635706368 445.82057791488 V404.02635706368 A45.97364293631999 45.97364293631999 0 0 1 345.97364293632 404.02635706368 V445.82057791488" fill="#2a0505" stroke="#ff3b2a" stroke-opacity="0.42000000000000004" stroke-width="1.8358844170239998"/><path d="M266.8989770858496 446.9908160987136 V416.8989770858496 A33.10102291415039 33.10102291415039 0 0 1 333.1010229141504 416.8989770858496 V446.9908160987136" fill="#1a0303" stroke="#ff3b2a" stroke-opacity="0.33999999999999997" stroke-width="1.6018367802572797"/><path d="M276.1672635018117 447.8333875910738 V426.1672635018117 A23.83273649818828 23.83273649818828 0 0 1 323.8327364981883 426.1672635018117 V447.8333875910738" fill="#2a0505" stroke="#ff3b2a" stroke-opacity="0.26" stroke-width="1.4333224817852415"/><rect width="600" height="800" fill="url(#gl)"/></svg><img src="/images/studio/layer-front.webp" alt="" width="345" height="600" loading="lazy"></div>
+<div class="offer"><h2>got an offer worth selling? <em>let’s build that funnel!</em></h2>
+<p>You’ve already done the hard part: building an offer people want. Now let’s give it a funnel that makes the value clear, moves people toward the sale, and actually supports the business behind it.</p>
+<button class="btn" id="knock">work with me →</button>
+<small>Click here to <a href="#finder">answer a few quick questions</a> before we book a call.</small></div></div>
 <div class="room"><div>
 <form id="cf" action="https://formsubmit.co/206c410922115c31cdec29c27a8b9857" method="POST">
 <label>Your name<input name="name" required autocomplete="name"></label>
@@ -477,8 +487,8 @@ $$('.opts button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=
 if(Object.keys(ans).length<3)return;const p=PLAN[ans.need];$('#r-t').textContent=p[0];$('#r-p').textContent=p[1];$('#r-l').replaceChildren(...p[2].map(t=>el('li',{textContent:t})));$('#result').hidden=false;if(motion){ScrollTrigger.refresh()}}});
 
 /* door + form */
-function openDoor(){$('#doorway').classList.add('open');$('#knock').hidden=true;$('#door').setAttribute('aria-expanded','true');setTimeout(()=>{motion&&ScrollTrigger.refresh();lenis&&lenis.resize()},1300)}
-$('#door').onclick=$('#knock').onclick=openDoor;
+function openDoor(){$('#doorway').classList.add('open');$('#knock').hidden=true;setTimeout(()=>{motion&&ScrollTrigger.refresh();lenis&&lenis.resize()},1300)}
+$('#knock').onclick=openDoor;
 $('#apply').onclick=()=>{openDoor();$('#cf').message.value=`Recommended build: ${$('#r-t').textContent}\nNeed: ${ans.need}\nCurrently: ${ans.have}\nProblem: ${ans.pain}\n`;setTimeout(()=>go('#cf'),1400)};
 $('#cf').onsubmit=async e=>{e.preventDefault();const f=e.target,s=$('#fs'),btn=$('button',f);if(f._honey.value)return;btn.disabled=true;s.textContent='Sending…';
 try{const r=await fetch(f.action.replace('.co/','.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),j=await r.json();if(!r.ok||String(j.success)==='false')throw 0;f.reset();s.textContent='Thanks! Your message was sent. I’ll reply by email soon.'}
