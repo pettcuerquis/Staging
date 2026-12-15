@@ -224,8 +224,7 @@ dialog::backdrop{background:#000b}
 /* door + contact */
 .after{padding:0;text-align:left!important;background:#0b0102}
 .doorway{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(100svh,900px);position:relative;overflow:hidden;background:none;border:0;box-shadow:none;width:auto;height:auto;margin:0;perspective:none}
-.hall{position:relative;overflow:hidden;background:#240404}
-.hall img.arch{position:absolute;inset:0;left:0;translate:none;filter:none;z-index:0;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:50% 60%}
+.hall{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 45%,#ff3b24 0,#d3150d 30%,#7a0605 58%,#1a0203 85%)}
 .hall img{position:absolute;left:50%;translate:-50% 0;bottom:0;height:min(80%,640px);width:auto;max-width:none;z-index:2;filter:drop-shadow(0 0 30px #ff2a1a66)}
 .hall::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,#0000 60%,#0b0102)}
 .offer{align-self:center;padding:60px var(--pad) 60px 8px;color:#fff;position:relative;z-index:4}
@@ -421,7 +420,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <ol class="xp" id="xp"></ol></section>
 
 <section class="sec after" id="contact">
-<div class="doorway" id="doorway"><div class="hall"><img class="arch" src="/images/studio/corridor.webp" alt="" width="896" height="1200" loading="lazy"><img src="/images/studio/layer-front.webp" alt="" width="345" height="600" loading="lazy"></div>
+<div class="doorway" id="doorway"><div class="hall"><img src="/images/studio/layer-front.webp" alt="" width="345" height="600" loading="lazy"></div>
 <div class="offer"><h2>got an offer worth selling? <em>let’s build that funnel!</em></h2>
 <p>You’ve already done the hard part: building an offer people want. Now let’s give it a funnel that makes the value clear, moves people toward the sale, and actually supports the business behind it.</p>
 <button class="btn" id="knock">work with me →</button>
