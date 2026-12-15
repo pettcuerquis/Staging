@@ -72,7 +72,7 @@ header .btn{padding:9px 18px}
 .stage.focus .fig{filter:blur(8px) brightness(.9)}
 .stage.focus .fig.on{filter:none;scale:1.03}
 .stage.focus{cursor:pointer}
-.sign{position:absolute;right:var(--pad);top:152px;font:400 clamp(2rem,4vw,3.6rem) Allura,cursive;color:var(--moss);rotate:-6deg;pointer-events:none;z-index:4;text-shadow:0 0 14px #f1ede6}
+.sign{display:block;margin-top:14px;font:400 clamp(2rem,3.4vw,3.2rem) Allura,cursive;color:var(--moss);rotate:-4deg;transform-origin:0 50%;pointer-events:none}
 .meet{position:absolute;right:var(--pad);top:96px;z-index:4;background:#f6f5f0;border-radius:14px;padding:10px 18px;font:700 1rem var(--d);text-decoration:none;box-shadow:0 8px 20px #0002}
 .hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 14px}
 .sub{color:var(--mute);font-size:.9rem}
@@ -256,7 +256,6 @@ header .logo span{display:none}
 .copy{padding:96px var(--pad) 0}
 .hero .acts{justify-content:center}
 .meet{top:8px}
-.sign{top:52px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -289,12 +288,12 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <span class="pill">Front-End Developer<br>GoHighLevel Specialist</span>
 <div class="acts"><a class="btn ink" href="#contact">work with me →</a><a class="btn line" href="#work">see the work ↓</a></div>
 <p class="sub">Based in the Philippines · Working worldwide</p>
+<span class="sign" aria-hidden="true">Pett Cuerquis</span>
 </div>
 <div class="stage" id="stage" role="group" aria-label="Three AI-generated studio portraits of Pett Cuerquis">
 <img class="fig back" src="/images/studio/layer-back.webp" alt="" width="500" height="1180" data-depth="40" draggable="false">
 <img class="fig mid" src="/images/studio/layer-mid.webp" alt="" width="465" height="1000" data-depth="20" draggable="false">
 <img class="fig front" src="/images/studio/layer-front.webp" alt="" width="345" height="600" data-depth="0" draggable="false">
-<span class="sign" aria-hidden="true">Pett Cuerquis</span>
 <a class="meet" href="#thread">meet all my hats ↓</a>
 </div>
 </section>
