@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&family=Allura&family=Oswald:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&family=Allura&family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#0e0a0a;--paper:#f3f2ec;--stone:#e6e5dd;--lime:#ff3d2e;--moss:#b3140c;--shot:#eae6d8;--mute:#66685c;--d:"Inter Tight",system-ui,sans-serif;--pad:clamp(20px,5vw,64px)}
@@ -191,14 +191,43 @@ details[open] summary::after{rotate:45deg}
 details p{max-width:60ch;padding-bottom:26px;animation:fade .5s}
 @keyframes fade{from{opacity:0;translate:0 -10px}}
 
-/* AI flow */
-.nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0}
-.node{border:1px solid #fff3;border-radius:16px;padding:20px;transition:background .4s,color .4s,translate .4s}
-.motion .node.on,.node.on{background:var(--lime);color:var(--ink);translate:0 -6px}
-.node b{display:block;font:800 1.25rem var(--d)}
+/* AI flow: see .lai below */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:30px}
 .tile{border-radius:16px;padding:22px;background:#ffffff0d}
 .tile b{display:block;font:800 1.15rem/1.2 var(--d);margin-bottom:6px}
+
+
+/* AI section: design copied from the live site, accent follows the red theme */
+.lai{--cream:#f4f2ec;--card:#faf9f6;--ink:#0a0a0a;--muted:#6b6a65;--line:#e4e1d8;--dim:#a8a7a0;--accent:var(--lime);background:var(--cream);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.6;padding:90px 0 30px}
+.lai-wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.lai-head{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:end;margin-bottom:40px}
+.lai h2{font:600 clamp(2rem,5vw,3.4rem)/1.05 Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:0}
+.lai-head p{font-size:.9rem;color:var(--muted)}
+.lai-flow{background:#000;color:#fff;border-radius:16px;padding:26px;display:flex;align-items:stretch;gap:10px;margin-bottom:40px}
+.lai-flow i{align-self:center;color:var(--accent);font-style:normal;font-size:1.4rem}
+.lai-node{flex:1;background:#111;border:1px solid #262626;border-radius:10px;padding:16px;font:600 .9rem Poppins,sans-serif}
+.lai-node b{display:block;font:600 .72rem Oswald,sans-serif;color:var(--accent);letter-spacing:.12em;margin-bottom:6px}
+.lai-node small{display:block;font:400 .7rem Poppins,sans-serif;color:var(--dim);margin-top:4px}
+.lai-cols{display:grid;grid-template-columns:1.1fr 1fr;gap:36px}
+.lai h3{font:600 1.1rem Oswald,sans-serif;text-transform:uppercase;margin-bottom:12px;letter-spacing:0;line-height:1.2}
+.lai .use{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.lai .use>span{font-size:.7rem;color:var(--muted);padding-top:4px}
+.lai .use b{font-weight:600;font-size:.95rem}
+.lai .use p{font-size:.78rem;color:var(--muted)}
+.lai .tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.lai .tools h3{grid-column:1/-1;margin-bottom:0}
+.lai .tool{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;transition:transform .3s}
+.lai .tool:hover{transform:translateY(-3px)}
+.lai .tool .mk{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 .8rem Poppins,sans-serif;color:#000;margin-bottom:10px}
+.lai .tool b{display:block;font-size:.85rem}
+.lai .tool p{font-size:.72rem;color:var(--muted)}
+.lai-cta{text-align:center;margin-top:44px}
+.lai-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream);font:600 .75rem Poppins,sans-serif;padding:11px 18px;border-radius:4px;border:0;text-decoration:none}
+.lai-bi{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#0a0a0a;margin-left:4px;flex:none}
+.lai-bi svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lai-btn:hover .lai-bi svg{animation:laispin .8s ease}
+@keyframes laispin{to{transform:rotate(360deg) scale(1.2)}}
+@media(max-width:760px){.lai{padding:60px 0 20px}.lai-head,.lai-cols{grid-template-columns:1fr}.lai-flow{flex-direction:column}.lai-flow i{transform:rotate(90deg)}.lai .tools{grid-template-columns:1fr}}
 
 /* quiz */
 .quiz{background:var(--moss);color:var(--paper)}
@@ -265,7 +294,7 @@ footer p{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font-size:.9rem}
 @media(max-width:760px){
 header .logo span{display:none}
 .hats{grid-template-columns:repeat(2,1fr)}
-.nodes,.stats{grid-template-columns:repeat(2,1fr)}
+.stats{grid-template-columns:repeat(2,1fr)}
 .tag{font-size:.75rem;padding:4px 9px}
 .flow3d{height:min(400px,48vh)}
 .scene{flex:0 0 auto;min-height:0;aspect-ratio:4/3;margin-top:40px}
@@ -393,24 +422,24 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <details name="s"><summary><b>04</b>AI automations</summary><p>Lead management and customer communication workflows using Zapier, n8n and Make.</p></details>
 </section>
 
-<section class="sec dark" id="ai">
-<h2>how I help your business <em>with AI.</em></h2>
-<p style="max-width:62ch;margin-top:18px">I connect AI to the tools your team already uses, so leads get answered, calls get booked and repetitive work runs on its own. I pick the right AI for each job instead of forcing one tool to do everything.</p>
-<div class="nodes" id="nodes">
-<div class="node"><b>01 Lead comes in</b>Form, call, chat or ad</div><div class="node"><b>02 AI responds</b>Instant reply and qualifying questions</div><div class="node"><b>03 CRM updates</b>Tags, pipeline and notifications</div><div class="node"><b>04 Call booked</b>Calendar and reminders</div></div>
-<h3>What I can build for you</h3>
-<div class="grid">
-<div class="tile"><b>Lead capture and follow-up</b>Instant replies, qualifying questions and appointment booking, so no inquiry waits overnight.</div>
-<div class="tile"><b>Voice AI receptionist</b>AI agents that answer calls or website voice widgets, handle common questions and capture details.</div>
-<div class="tile"><b>AI-assisted customer communication</b>SMS and email workflows with AI-drafted replies, sent through tools like Twilio and Mailgun.</div>
-<div class="tile"><b>Back-office workflows</b>Connect your apps with Zapier, n8n or Make so data moves between systems without manual copying.</div>
-</div>
-<h3 style="margin-top:44px">The AI I work with</h3>
-<div class="grid">
-<div class="tile"><b>ChatGPT / OpenAI</b>Writing, classifying and summarizing: replies, content and data cleanup.</div>
-<div class="tile"><b>Claude</b>Long documents, careful reasoning and code for building and troubleshooting.</div>
-<div class="tile"><b>GoHighLevel AI</b>Conversation AI and Voice AI inside the CRM, for chats and calls.</div>
-<div class="tile"><b>n8n · Make · Zapier</b>The glue: triggers, routing and API calls that tie the AI to your systems.</div>
+<section class="lai" id="ai"><div class="lai-wrap">
+<div class="lai-head"><h2>How I help your business with AI</h2><p>I connect AI to the tools your team already uses, so leads get answered, calls get booked and repetitive work runs on its own. I pick the right AI for each job instead of forcing one tool to do everything.</p></div>
+<div class="lai-flow" role="img" aria-label="Example automation: lead comes in, AI responds, CRM updates, call booked">
+<div class="lai-node"><b>01</b>Lead comes in<small>Form, call, chat or ad</small></div><i aria-hidden="true">→</i>
+<div class="lai-node"><b>02</b>AI responds<small>Instant reply and qualifying questions</small></div><i aria-hidden="true">→</i>
+<div class="lai-node"><b>03</b>CRM updates<small>Tags, pipeline and notifications</small></div><i aria-hidden="true">→</i>
+<div class="lai-node"><b>04</b>Call booked<small>Calendar and reminders</small></div></div>
+<div class="lai-cols"><div class="uses"><h3>What I can build for you</h3>
+<div class="use"><span>01</span><div><b>Lead capture and follow-up</b><p>Instant replies, qualifying questions and appointment booking, so no inquiry waits overnight.</p></div></div>
+<div class="use"><span>02</span><div><b>Voice AI receptionist</b><p>AI agents that answer calls or website voice widgets, handle common questions and capture details.</p></div></div>
+<div class="use"><span>03</span><div><b>AI-assisted customer communication</b><p>SMS and email workflows with AI-drafted replies, sent through tools like Twilio and Mailgun.</p></div></div>
+<div class="use"><span>04</span><div><b>Back-office workflows</b><p>Connect your apps with Zapier, n8n or Make so data moves between systems without manual copying.</p></div></div></div>
+<div class="tools"><h3>The AI I work with</h3>
+<div class="tool"><div class="mk" style="background:#ff7a6b">O</div><b>ChatGPT / OpenAI</b><p>Writing, classifying and summarizing: replies, content and data cleanup.</p></div>
+<div class="tool"><div class="mk" style="background:#ffb27a">C</div><b>Claude</b><p>Long documents, careful reasoning and code for building and troubleshooting.</p></div>
+<div class="tool"><div class="mk" style="background:#9ec5ff">G</div><b>GoHighLevel AI</b><p>Conversation AI and Voice AI inside the CRM, for chats and calls.</p></div>
+<div class="tool"><div class="mk" style="background:#d9b8ff">⇄</div><b>n8n · Make · Zapier</b><p>The glue: triggers, routing and API calls that tie the AI to your systems.</p></div></div></div>
+<div class="lai-cta"><a class="lai-btn" href="#contact">Let’s automate something <span class="lai-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span></a></div>
 </div></section>
 
 <section class="sec quiz" id="finder">
@@ -566,9 +595,9 @@ scene('#work',p=>{const i=Math.round(p*(list.length-1));if(i!==last){last=i;cur=
 $$('h2').forEach(h=>{if(!h.closest('.pin'))gsap.from(h,{y:70,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
 gsap.from('#lanyard',{y:-220,rotation:-14,duration:1.6,ease:'elastic.out(1,.4)',scrollTrigger:{trigger:'#about',start:'top 70%'}});
 $$('.steps .big').forEach(w=>gsap.from(w,{xPercent:-18,opacity:.1,ease:'none',scrollTrigger:{trigger:w,start:'top bottom',end:'top 55%',scrub:true}}));
-[['.hats button','.hats'],['details','#services'],['.tile','#ai .grid'],['.receipts button','.receipts']].forEach(([s,t])=>gsap.from(s,{y:50,opacity:0,stagger:.08,clearProps:'transform,opacity',scrollTrigger:{trigger:t,start:'top 85%'}}));
-const nodes=$$('.node');
-ScrollTrigger.create({trigger:'#nodes',start:'top 75%',end:'top 30%',onUpdate:s=>nodes.forEach((n,i)=>n.classList.toggle('on',s.progress>i*.25))});
+[['.hats button','.hats'],['details','#services'],['.receipts button','.receipts']].forEach(([s,t])=>gsap.from(s,{y:50,opacity:0,stagger:.08,clearProps:'transform,opacity',scrollTrigger:{trigger:t,start:'top 85%'}}));
+/* AI section reveals, like the live site: heading words/paras rise, steps and tools pop, uses slide in */
+[['.lai-head p,.lai .uses h3,.lai .tools h3,.lai-flow,.lai-cta',{y:34,opacity:0}],['.lai-node,.lai .tool',{scale:.85,rotate:-2,opacity:0}],['.lai .use',{x:-40,opacity:0}]].forEach(([s,v])=>$$(s).forEach((e,i)=>gsap.from(e,{...v,duration:.7,delay:(i%4)*.08,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 90%'}})));
 $$('.stats b').forEach(b=>{const o={v:0},suffix=b.textContent.replace(/\d+/,'');gsap.to(o,{v:+b.dataset.n,duration:1.4,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v)+suffix,scrollTrigger:{trigger:b,start:'top 90%'}})});
 gsap.fromTo('#xp',{'--xp':0},{'--xp':1,ease:'none',scrollTrigger:{trigger:'#xp',start:'top 70%',end:'bottom 70%',scrub:true}});
 gsap.from('footer .big',{yPercent:60,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
