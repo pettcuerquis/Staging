@@ -26,8 +26,19 @@ h2 em,h1 em{font-style:normal;color:var(--moss)}
 .dark em{color:var(--lime)}
 .sec{padding:clamp(44px,6vw,80px) var(--pad);position:relative}
 .pill{display:inline-block;border:1px solid currentColor;border-radius:12px;padding:6px 14px;font-size:.85rem;font-weight:600}
-.btn{display:inline-block;background:var(--lime);color:var(--ink);border:1px solid var(--lime);border-radius:14px;padding:14px 24px;font:700 1rem var(--d);text-decoration:none;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--lime);color:var(--ink);border:1.5px solid var(--lime);border-radius:999px;padding:14px 26px;line-height:1;font:700 1rem/1 var(--d);text-decoration:none;white-space:nowrap;transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(0,0,0,.28)}
+.btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+.btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.btn .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.btn:hover .ic-r{transform:translateX(5px)}
+.btn:hover .ic-ur{transform:translate(3px,-3px)}
+.btn:hover .ic-send{transform:translate(4px,-4px) rotate(-10deg)}
+.btn:hover .ic-x{transform:rotate(90deg)}
+.btn:hover .ic-d{animation:icbob .7s ease-in-out infinite}
+@keyframes icbob{50%{transform:translateY(4px)}}
+.btn.line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.btn,.btn .ic{transition:none}.btn:hover .ic{animation:none;transform:none}}
 .btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .btn.line{background:none;border-color:currentColor;color:inherit}
 
@@ -50,7 +61,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;
 .logo{font:800 1.45rem var(--d);letter-spacing:-.04em;white-space:nowrap;text-decoration:none;margin-right:auto}
 .logo i{font-style:normal;color:var(--moss)}
 .logo span{font-size:1rem;letter-spacing:-.02em;margin-left:10px}
-header .btn{padding:9px 18px}
+header .btn{padding:10px 20px}
 #burger{background:none;border:0;width:44px;height:44px}
 #burger::before,#burger::after{content:"";display:block;width:26px;height:2px;background:var(--ink);margin:6px auto}
 .menu{position:fixed;inset:0;z-index:60;background:var(--ink);color:var(--paper);padding:80px var(--pad);display:flex;flex-direction:column;gap:6px;overflow:auto;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
@@ -360,7 +371,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 </script>
 
 <div class="prog" id="prog"></div>
-<header><a class="logo" href="#top">Pett Cuerquis<i>.</i></a><a class="btn ink" href="#contact">work with me →</a><button id="burger" aria-label="Menu" aria-expanded="false"></button></header>
+<header><a class="logo" href="#top">Pett Cuerquis<i>.</i></a><a class="btn ink" href="#contact"><span>work with me</span><svg class="ic ic-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button id="burger" aria-label="Menu" aria-expanded="false"></button></header>
 <nav class="menu" id="menu" aria-label="Main"><button id="close">close</button>
 <a href="#top">home</a><a href="#about">about</a><a href="#work">work</a><a href="#roles">services</a><a href="#ai">AI</a><a href="#proof">proof</a><a href="#experience">experience</a><a href="#contact">contact</a></nav>
 
@@ -369,7 +380,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <div class="copy">
 <h1>I build sites that <em>answer back</em> &amp; funnels that <em>book calls.</em></h1>
 <p class="htag">7+ years turning mockups and client goals into sites, funnels and automations that run the business behind them.</p>
-<div class="acts"><a class="btn ink" href="#contact">work with me →</a><a class="btn line" href="#work">see the work ↓</a></div>
+<div class="acts"><a class="btn ink" href="#contact"><span>work with me</span><svg class="ic ic-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="#work"><span>see the work</span><svg class="ic ic-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
 <p class="sub">Based in the Philippines · Working worldwide</p>
 </div>
 <div class="stage" id="stage" role="group" aria-label="Three AI-generated studio portraits of Pett Cuerquis">
@@ -414,7 +425,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <p>I’m Pett Laurence Cuerquis, a web developer with 7+ years of experience turning mockups and client goals into working sites. I build on WordPress, Elementor, Oxygen, Divi and Webflow, then wire up funnels, CRMs and AI-assisted workflows in GoHighLevel so the business behind the site runs smoothly.</p>
 <p>HTML5 · CSS · JavaScript · PHP · SEO · Technical support background</p>
 <p>BS Information Technology, Northern Bukidnon Community College.</p>
-<p><a class="btn ink" href="/resume/pett-laurence-cuerquis-resume.pdf">Download resume ↓</a></p>
+<p><a class="btn ink" href="/resume/pett-laurence-cuerquis-resume.pdf"><span>Download resume</span><svg class="ic ic-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a></p>
 </div></section>
 
 <section class="pin work" id="work" style="--len:520vh"><div class="stick">
@@ -433,7 +444,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <button role="tab" data-t="the funnel builder." data-p="Subaccounts, funnels, integrations and CRM workflows for client businesses."><i></i><b>03 the funnel builder</b><small>GoHighLevel</small></button>
 <button role="tab" data-t="the automator." data-p="Lead management and customer communication workflows using Zapier, n8n and Make."><i></i><b>04 the automator</b><small>AI automations</small></button>
 </div>
-<div class="hat" role="tabpanel"><h3 id="hat-t"></h3><p id="hat-p"></p><a class="btn" href="#finder">find my build →</a> <a class="btn line" href="#services">all services</a></div>
+<div class="hat" role="tabpanel"><h3 id="hat-t"></h3><p id="hat-p"></p><a class="btn" href="#finder"><span>find my build</span><svg class="ic ic-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> <a class="btn line" href="#services"><span>all services</span><svg class="ic ic-ur" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 </section>
 
 <section class="sec" id="method" style="background:var(--stone)">
@@ -490,7 +501,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <small>PETT CUERQUIS · BUILD SHEET</small>
 <div class="rows"><div class="row"><span>Need</span><b class="empty" id="s-need">—</b></div><div class="row"><span>Have</span><b class="empty" id="s-have">—</b></div><div class="row"><span>Blocker</span><b class="empty" id="s-pain">—</b></div></div>
 <div id="r-ph"><small>recommended build</small><p class="ph">Answer the three questions.</p></div>
-<div class="result" id="result" hidden aria-live="polite"><small>your recommended build</small><h3 id="r-t"></h3><p id="r-p"></p><ul id="r-l"></ul><button class="btn ink" id="apply">send this plan →</button></div>
+<div class="result" id="result" hidden aria-live="polite"><small>your recommended build</small><h3 id="r-t"></h3><p id="r-p"></p><ul id="r-l"></ul><button class="btn ink" id="apply"><span>send this plan</span><svg class="ic ic-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 <span class="bars" style="display:block"></span>
 </aside>
 </div></section>
@@ -500,7 +511,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <div class="stats"><div><b data-n="7">7+</b>Years building</div><div><b data-n="40">40+</b>Projects shipped</div><div><b data-n="30">30+</b>Websites live</div><div><b data-n="5">5</b>Platforms mastered</div></div>
 <h3>client receipts.</h3><p class="sub">Tap a receipt to read it full size.</p>
 <div class="receipts" id="receipts"></div>
-<dialog id="dlg"><p id="dlg-q"></p><form method="dialog" style="margin:20px 0 0"><button class="btn ink">close</button></form></dialog>
+<dialog id="dlg"><p id="dlg-q"></p><form method="dialog" style="margin:20px 0 0"><button class="btn ink"><span>close</span><svg class="ic ic-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></dialog>
 </section>
 
 <section class="sec" id="experience" style="background:var(--stone)">
@@ -511,7 +522,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <div class="doorway" id="doorway"><div class="hall"><img src="/images/studio/offer.webp" alt="" width="690" height="1200" loading="lazy"></div>
 <div class="offer"><h2>got an offer worth selling? <em>let’s build that funnel!</em></h2>
 <p>You’ve already done the hard part: building an offer people want. Now let’s give it a funnel that makes the value clear, moves people toward the sale, and actually supports the business behind it.</p>
-<button class="btn" id="knock">work with me →</button>
+<button class="btn" id="knock"><span>work with me</span><svg class="ic ic-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <small>Click here to <a href="#finder">answer a few quick questions</a> before we book a call.</small></div></div>
 <div class="room"><div>
 <form id="cf" action="https://formsubmit.co/206c410922115c31cdec29c27a8b9857" method="POST">
@@ -519,7 +530,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <label>Your email<input name="email" type="email" required autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"></label>
 <label>Your message<textarea name="message" rows="5" required></textarea></label>
 <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn">Send me message</button>
+<button class="btn"><span>Send me message</span><svg class="ic ic-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg></button>
 <p id="fs" role="status"></p>
 </form>
 <p style="margin-top:20px">or email <a href="mailto:pett.laurence@gmail.com">pett.laurence@gmail.com</a></p>
