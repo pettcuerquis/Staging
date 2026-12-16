@@ -89,7 +89,15 @@ header .btn{padding:9px 18px}
 .motion .pin{height:var(--len,280vh)}
 .motion .pin>.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .think{background:linear-gradient(115deg,var(--ink) 55%,#26340a)}
-.think .stick{padding:90px var(--pad) 40px}
+.think .stick{padding:90px var(--pad) 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,60px);align-items:center}
+.motion .pin.think>.stick{display:grid}
+.think .ln{cursor:pointer;outline-offset:6px}
+.think .ln:focus-visible{outline:2px solid var(--lime)}
+.think .tr{position:relative;aspect-ratio:5/4;width:100%;max-width:560px;justify-self:end}
+.think .tr figure{position:absolute;inset:0;margin:0;opacity:0;scale:.82;rotate:var(--r,-4deg);translate:0 30px;transition:opacity .35s,scale .55s cubic-bezier(.2,1.5,.4,1),rotate .55s cubic-bezier(.2,1.5,.4,1),translate .55s cubic-bezier(.2,1.5,.4,1);pointer-events:none}
+.think .tr figure.show{opacity:1;scale:1;rotate:var(--r2,2deg);translate:0 0}
+.think .tr img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;box-shadow:0 30px 70px #0009,0 0 0 1px #fff2}
+.think .tr figcaption{position:absolute;left:14px;bottom:14px;background:var(--lime);color:var(--ink);font:700 .85rem var(--d);padding:6px 12px;border-radius:99px}
 .think p{font:800 clamp(2rem,6.5vw,5rem)/1.12 var(--d);letter-spacing:-.045em}
 .think .ln{display:table;transition:opacity .35s;position:relative;z-index:0}
 .motion .think .ln{opacity:.14}
@@ -235,7 +243,9 @@ dialog::backdrop{background:#000b}
 .offer small{display:block;margin-top:22px;color:#ffffffa0;max-width:420px}
 .offer small a{color:#fff;text-decoration:underline}
 .room>div{padding:60px var(--pad);text-align:center;background:var(--ink);color:var(--paper)}
-@media(max-width:760px){.doorway{grid-template-columns:1fr}.hall{height:62svh}.hall::before{background:linear-gradient(#0000 60%,#0b0102)}.offer{padding:30px var(--pad) 60px}}
+@media(max-width:760px){
+.think .stick{grid-template-columns:1fr;align-content:center;gap:18px}
+.think .tr{max-width:none;aspect-ratio:16/9;justify-self:stretch}.doorway{grid-template-columns:1fr}.hall{height:62svh}.hall::before{background:linear-gradient(#0000 60%,#0b0102)}.offer{padding:30px var(--pad) 60px}}
 .after em{color:var(--lime)}
 .open .door{transform:rotateY(-105deg)}
 .room{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s .4s,visibility 0s 1.2s;visibility:hidden}
@@ -311,9 +321,10 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 </div>
 
 <section class="pin think dark" id="think" style="--len:320vh"><div class="stick">
-<p class="then">I think about</p>
-<p><span class="ln">The lead.</span><span class="ln">The page.</span><span class="ln">The follow-up.</span><span class="ln">The handover.</span><span class="ln">The booked call.</span></p>
-<p class="then">Then I build the whole chain around what actually needs to happen.</p>
+<div class="tl"><p class="then">I think about</p>
+<p><span class="ln" role="button" tabindex="0" data-i="0">The lead.</span><span class="ln" role="button" tabindex="0" data-i="1">The page.</span><span class="ln" role="button" tabindex="0" data-i="2">The follow-up.</span><span class="ln" role="button" tabindex="0" data-i="3">The handover.</span><span class="ln" role="button" tabindex="0" data-i="4">The booked call.</span></p>
+<p class="then">Then I build the whole chain around what actually needs to happen.</p></div>
+<div class="tr" aria-live="polite"><figure data-i="0" style="--r:-6deg;--r2:2deg"><img src="/images/work/live-free-retirement.webp" alt="Live Free Retirement website" width="900" height="563" loading="lazy"><figcaption>the lead: a page that makes the ask</figcaption></figure><figure data-i="1" style="--r:5deg;--r2:-2deg"><img src="/images/work/bradbury-garage-doors.webp" alt="Bradbury Garage Doors website" width="900" height="563" loading="lazy"><figcaption>the page: clear offer, fast form</figcaption></figure><figure data-i="2" style="--r:-4deg;--r2:1.5deg"><img src="/images/work/mgk-coaching.webp" alt="MGK Coaching website" width="900" height="563" loading="lazy"><figcaption>the follow-up: warm, on-brand nurture</figcaption></figure><figure data-i="3" style="--r:6deg;--r2:-1.5deg"><img src="/images/work/aws-advisor.webp" alt="AWS Advisor website" width="900" height="563" loading="lazy"><figcaption>the handover: tidy, documented, yours</figcaption></figure><figure data-i="4" style="--r:-5deg;--r2:2deg"><img src="/images/work/nexus-level-advisor.webp" alt="Nexus Level Advisor website" width="900" height="563" loading="lazy"><figcaption>the booked call: the whole chain pays off</figcaption></figure></div>
 <span class="count"><span id="n">05</span> / 05</span>
 </div></section>
 
@@ -533,8 +544,12 @@ $$('.hero .fig').forEach(f=>gsap.to(f,{y:+f.dataset.depth,ease:'none',scrollTrig
 gsap.fromTo('.hero h1',{scale:1,opacity:1},{scale:.86,opacity:.2,immediateRender:false,ease:'none',scrollTrigger:{trigger:'.hero',start:'center center',end:'bottom top',scrub:true}});
 gsap.to('.rib',{xPercent:i=>i?3:-3,ease:'none',scrollTrigger:{trigger:'.ribbons',scrub:true}});
 
-const lines=$$('.think .ln');
-scene('#think',p=>{const n=Math.min(lines.length,Math.ceil(p*1.15*lines.length));lines.forEach((l,i)=>{l.classList.toggle('on',i<n);l.classList.toggle('now',i===n-1)});$('#n').textContent=String(n).padStart(2,'0')});
+const lines=$$('.think .ln'),figs=$$('.think .tr figure');let sel=null,lastN=-1,shown=-1;
+function showFig(i){if(i===shown)return;shown=i;figs.forEach((f,k)=>f.classList.toggle('show',k===i))}
+scene('#think',p=>{const n=Math.min(lines.length,Math.ceil(p*1.15*lines.length));if(n!==lastN){lastN=n;sel=null}
+ const cur=sel!==null?sel:n-1;lines.forEach((l,i)=>{l.classList.toggle('on',i<n||i===sel);l.classList.toggle('now',i===cur)});showFig(Math.max(0,cur));$('#n').textContent=String(n).padStart(2,'0')});
+lines.forEach((l,i)=>{const pick=()=>{sel=i;lines.forEach((x,k)=>{x.classList.toggle('on',k<=Math.max(i,lastN-1)||k===i);x.classList.toggle('now',k===i)});showFig(i)};l.onclick=pick;l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+showFig(0);
 
 const path=$('#path'),tags=$$('.tag');path.style.strokeDasharray=1;
 scene('#thread',p=>{const k=Math.min(1,p*1.15);path.style.strokeDashoffset=1-k;tags.forEach((t,i)=>t.classList.toggle('on',k>i*.24+.08))});
