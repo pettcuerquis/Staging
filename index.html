@@ -314,6 +314,12 @@ details p{max-width:60ch;padding-bottom:26px;animation:fade .5s}
 .receipts small{display:block;margin-top:14px;color:var(--mute);font-weight:600}
 dialog{margin:auto;max-width:min(520px,90vw);border:0;border-radius:16px;padding:34px;font-size:1.3rem;animation:fade .4s}
 dialog::backdrop{background:#000b}
+dialog{position:relative;padding:62px 34px 34px}
+.dx{position:absolute;top:14px;right:14px;margin:0}
+.dx button{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:9px 14px 9px 18px;font:700 .85rem var(--d);transition:background .25s,transform .25s}
+.dx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.dx button:hover{background:var(--moss);transform:scale(1.04)}.dx button:hover svg{transform:rotate(90deg)}
+.dx button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 
 /* experience */
 .xp{list-style:none;margin-top:28px;border-left:2px solid #0002;padding-left:26px;position:relative}
@@ -548,7 +554,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <div class="stats"><div><b data-n="7">7+</b>Years building</div><div><b data-n="40">40+</b>Projects shipped</div><div><b data-n="30">30+</b>Websites live</div><div><b data-n="5">5</b>Platforms mastered</div></div>
 <h3>client receipts.</h3><p class="sub">Tap a receipt to read it full size.</p>
 <div class="receipts" id="receipts"></div>
-<dialog id="dlg"><p id="dlg-q"></p><form method="dialog" style="margin:20px 0 0"><button class="btn ink"><span>close</span><svg class="ic ic-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></dialog>
+<dialog id="dlg"><p id="dlg-q"></p><form method="dialog" class="dx"><button autofocus><span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></dialog>
 </section>
 
 <section class="sec" id="experience" style="background:var(--stone)">
@@ -594,6 +600,7 @@ const go=sel=>lenis?lenis.scrollTo(sel,{offset:sel==='#cf'?-90:0}):$(sel).scroll
 
 /* experience + receipts */
 XP.forEach(x=>$('#xp').append(el('li',{},el('small',{textContent:x.when}),el('h3',{textContent:x.title}),el('p',{textContent:x.text}))));
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
 QUOTES.forEach((q,i)=>{const b=el('button',{},el('q',{textContent:q.q}),el('small',{textContent:q.who+' ↗'}));b.style.setProperty('--r',(i%2?1.5:-1.5)+'deg');b.onclick=()=>{$('#dlg-q').textContent='“'+q.q+'” — '+q.who;$('#dlg').showModal()};$('#receipts').append(b)});
 
 /* work coverflow */
