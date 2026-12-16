@@ -318,16 +318,14 @@ dialog::backdrop{background:#000b}
 .offer small{display:block;margin-top:22px;color:#ffffffa0;max-width:420px}
 .offer small a{color:#fff;text-decoration:underline}
 .room>div{text-align:center;background:var(--ink);color:var(--paper)}
-.open~.room>div{padding:60px var(--pad)}
+.room>div{padding:60px var(--pad)}
 @media(max-width:760px){
 .about{grid-template-columns:1fr}
 .think .stick{padding:90px var(--pad) 40px;grid-template-columns:1fr;align-content:center;gap:18px}
 .think .tr{max-width:none;aspect-ratio:16/9;justify-self:stretch}.doorway{grid-template-columns:1fr}.hall{height:62svh}.hall::before{background:linear-gradient(#0000 60%,#0b0102)}.offer{padding:30px var(--pad) 60px}}
 .after em{color:var(--lime)}
 .open .door{transform:rotateY(-105deg)}
-.room{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s .4s,visibility 0s 1.2s;visibility:hidden}
 .room>div{overflow:hidden}
-.open~.room{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .8s .4s}
 form{max-width:520px;margin:30px auto 0;display:grid;gap:12px;text-align:left}
 form label{display:grid;gap:4px;font-weight:600}
 input,textarea{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:12px}
@@ -586,9 +584,9 @@ const done=Object.keys(ans).length;$$('.fq-prog i').forEach((i,k)=>i.classList.t
 if(done<3)return;const p=PLAN[ans.need];$('#r-t').textContent=p[0];$('#r-p').textContent=p[1];$('#r-l').replaceChildren(...p[2].map(t=>el('li',{textContent:t})));$('#r-ph').hidden=true;$('#result').hidden=false;if(motion){ScrollTrigger.refresh()}}});
 
 /* door + form */
-function openDoor(){$('#doorway').classList.add('open');$('#knock').hidden=true;setTimeout(()=>{motion&&ScrollTrigger.refresh();lenis&&lenis.resize()},1300)}
+function openDoor(){go('#cf')}
 $('#knock').onclick=openDoor;
-$('#apply').onclick=()=>{openDoor();$('#cf').message.value=`Recommended build: ${$('#r-t').textContent}\nNeed: ${ans.need}\nCurrently: ${ans.have}\nProblem: ${ans.pain}\n`;setTimeout(()=>go('#cf'),1400)};
+$('#apply').onclick=()=>{openDoor();$('#cf').message.value=`Recommended build: ${$('#r-t').textContent}\nNeed: ${ans.need}\nCurrently: ${ans.have}\nProblem: ${ans.pain}\n`;};
 $('#cf').onsubmit=async e=>{e.preventDefault();const f=e.target,s=$('#fs'),btn=$('button',f);if(f._honey.value)return;btn.disabled=true;s.textContent='Sending…';
 try{const r=await fetch(f.action.replace('.co/','.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),j=await r.json();if(!r.ok||String(j.success)==='false')throw 0;f.reset();s.textContent='Thanks! Your message was sent. I’ll reply by email soon.'}
 catch{s.textContent='That didn’t send. Please email pett.laurence@gmail.com instead.'}btn.disabled=false};
