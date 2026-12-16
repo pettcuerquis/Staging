@@ -81,8 +81,10 @@ header .btn{padding:9px 18px}
 .ribbons{height:150px;position:relative;z-index:2;margin-top:-75px;overflow:hidden}
 .rib{position:absolute;left:-5%;width:110%;top:52px;white-space:nowrap;overflow:hidden;padding:11px 0;font:800 1.25rem var(--d);text-transform:uppercase;background:var(--ink);color:var(--paper);rotate:-3deg}
 .rib+.rib{rotate:3deg;background:var(--lime);color:var(--ink)}
-.rib .chip2{display:inline-flex;align-items:center;gap:10px;margin-right:16px;padding:7px 20px 7px 8px;border:2px solid currentColor;border-radius:14px;background:#ffffff1f;vertical-align:middle;font-size:1rem;letter-spacing:-.01em}
-.rib+.rib .chip2{background:#0e0a0a14}
+.rib{padding:13px 0;text-transform:none}
+.rib .chip2{display:inline-flex;align-items:center;gap:10px;margin-right:14px;padding:6px 20px 6px 6px;border:0;border-radius:99px;background:var(--paper);color:var(--ink);vertical-align:middle;font:700 1rem var(--d);letter-spacing:-.01em;box-shadow:0 6px 16px #0003}
+.rib+.rib .chip2{background:var(--ink);color:var(--paper)}
+.rib:not(.x) .lg{background:#ece9df}
 .rib .lg{width:30px;height:30px;border-radius:50%;background:#fff;display:inline-grid;place-items:center;flex:none;font-style:normal}
 .rib .lg svg{width:18px;height:18px;display:block}
 .rib .lg img{display:block;width:18px;height:auto}
