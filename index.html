@@ -318,14 +318,16 @@ dialog::backdrop{background:#000b}
 .offer small{display:block;margin-top:22px;color:#ffffffa0;max-width:420px}
 .offer small a{color:#fff;text-decoration:underline}
 .room>div{text-align:center;background:var(--ink);color:var(--paper)}
-.room>div{padding:36px 0 20px}
+.room.open>div{padding:36px 0 20px}
 @media(max-width:760px){
 .about{grid-template-columns:1fr}
 .think .stick{padding:90px var(--pad) 40px;grid-template-columns:1fr;align-content:center;gap:18px}
 .think .tr{max-width:none;aspect-ratio:16/9;justify-self:stretch}.doorway{grid-template-columns:1fr}.hall{height:62svh}.hall::before{background:linear-gradient(#0000 60%,#0b0102)}.offer{padding:30px var(--pad) 60px}}
 .after em{color:var(--lime)}
 .open .door{transform:rotateY(-105deg)}
-.room>div{overflow:hidden}
+.room{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .8s,visibility 0s .8s}
+.room.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .8s}
+.room>div{overflow:hidden;min-height:0}
 form{max-width:520px;margin:30px auto 0;display:grid;gap:12px;text-align:left}
 form label{display:grid;gap:4px;font-weight:600}
 input,textarea{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:12px}
@@ -584,7 +586,7 @@ const done=Object.keys(ans).length;$$('.fq-prog i').forEach((i,k)=>i.classList.t
 if(done<3)return;const p=PLAN[ans.need];$('#r-t').textContent=p[0];$('#r-p').textContent=p[1];$('#r-l').replaceChildren(...p[2].map(t=>el('li',{textContent:t})));$('#r-ph').hidden=true;$('#result').hidden=false;if(motion){ScrollTrigger.refresh()}}});
 
 /* door + form */
-function openDoor(){go('#cf')}
+function openDoor(){$('.room').classList.add('open');setTimeout(()=>{motion&&ScrollTrigger.refresh();lenis&&lenis.resize();go('#cf')},850)}
 $('#knock').onclick=openDoor;
 $('#apply').onclick=()=>{openDoor();$('#cf').message.value=`Recommended build: ${$('#r-t').textContent}\nNeed: ${ans.need}\nCurrently: ${ans.have}\nProblem: ${ans.pain}\n`;};
 $('#cf').onsubmit=async e=>{e.preventDefault();const f=e.target,s=$('#fs'),btn=$('button',f);if(f._honey.value)return;btn.disabled=true;s.textContent='Sending…';
@@ -602,7 +604,7 @@ $('#pass').onclick=()=>{if(!moved)$('#pass').classList.toggle('flip')};
 const menu=$('#menu'),setMenu=o=>{menu.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o);lenis&&(o?lenis.stop():lenis.start());if(o)setTimeout(()=>$('#close').focus(),60)};
 $('#burger').onclick=()=>setMenu(true);$('#close').onclick=()=>setMenu(false);
 addEventListener('keydown',e=>e.key==='Escape'&&setMenu(false));
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();setMenu(false);go(a.getAttribute('href'))});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();setMenu(false);a.getAttribute('href')==='#contact'?openDoor():go(a.getAttribute('href'))});
 const bar=()=>{$('#prog').style.transform=`scaleX(${scrollY/(root.scrollHeight-innerHeight||1)})`};
 addEventListener('scroll',bar,{passive:true});
 
