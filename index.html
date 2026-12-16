@@ -125,6 +125,14 @@ header .btn{padding:10px 20px}
 .count{position:absolute;right:var(--pad);bottom:24px;font:700 .9rem var(--d)}
 
 /* thread */
+.kick{display:inline-flex;align-items:center;gap:12px;font:700 .72rem var(--d);letter-spacing:.3em;text-transform:uppercase}
+.kick::before{content:"";width:38px;height:2px;background:currentColor}
+.thread .kick{color:var(--moss)}
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.thead h2{font-size:clamp(2.8rem,6.4vw,5.8rem);line-height:.92;margin-top:16px}
+.tsub{max-width:27ch;font:500 clamp(1rem,1.3vw,1.2rem)/1.5 Inter,sans-serif;color:#0e0a0acc;padding-bottom:8px;border-left:3px solid var(--lime);padding-left:18px;display:grid;gap:12px}
+.tsub span{display:inline-flex;align-items:center;gap:8px;font:700 .72rem var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--moss)}
+.tsub .ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:icbob 1.2s ease-in-out infinite}
 .thread{background:var(--shot)}
 .thread .stick{padding:90px var(--pad) 24px;position:relative}
 .scene{position:relative;flex:1;min-height:420px;margin-top:20px}
@@ -249,9 +257,10 @@ details p{max-width:60ch;padding-bottom:26px;animation:fade .5s}
 /* quiz */
 .quiz{background:radial-gradient(120% 90% at 85% 0,#d4170d 0,var(--moss) 45%,#6e0905 100%);color:var(--paper);overflow:hidden}
 .fq{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,90px);align-items:start}
-.quiz h2{margin:18px 0 12px}
+.quiz .kick{color:#ffd0c9}
+.quiz h2{margin:20px 0 18px;font-size:clamp(2.8rem,5.6vw,5.2rem);line-height:.92}
 .quiz h2 em{color:#ffd0c9}
-.quiz .fq-intro{max-width:46ch;opacity:.85}
+.quiz .fq-intro{max-width:40ch;font:500 clamp(1.05rem,1.4vw,1.25rem)/1.55 Inter,sans-serif;opacity:.92;border-left:3px solid #ffd0c9;padding-left:18px}
 .fq-prog{display:flex;gap:8px;margin:26px 0 8px}
 .fq-prog i{flex:1;height:6px;border-radius:9px;background:#fff3;overflow:hidden;position:relative}
 .fq-prog i::after{content:"";position:absolute;inset:0;background:var(--paper);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,1,.4,1)}
@@ -424,7 +433,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 </div></section>
 
 <section class="pin thread" id="thread" style="--len:320vh"><div class="stick">
-<div><span class="pill">follow the thread</span><h2>one site, <em>one system.</em></h2><p class="sub">Every page, form and automation hands off to the next.</p></div>
+<div class="thead"><div><span class="kick">follow the thread</span><h2>one site,<br><em>one system.</em></h2></div><p class="tsub">Every page, form and automation hands off to the next.<span>keep scrolling <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></p></div>
 <div class="scene">
 <img class="crew" src="/images/studio/four.webp" width="2304" height="1296" alt="AI-generated studio portrait of Pett in four poses, one for each role">
 <svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path id="path" pathLength="1" d="M-20 420C90 300 130 470 200 400S330 180 420 250 520 470 640 380 700 140 800 200 880 420 1020 260"/></svg>
@@ -507,8 +516,8 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 
 <section class="sec quiz" id="finder"><div class="fq">
 <div>
-<span class="pill">find my build</span>
-<h2>what should we <em>build first?</em></h2>
+<span class="kick">find my build</span>
+<h2>what should we<br><em>build first?</em></h2>
 <p class="fq-intro">Three quick questions. You get a recommendation, and your answers go with your message.</p>
 <div class="fq-prog" aria-hidden="true"><i></i><i></i><i></i></div>
 <p class="fq-step" id="fq-step" aria-live="polite">0 of 3 answered</p>
