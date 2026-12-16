@@ -596,8 +596,22 @@ $$('h2').forEach(h=>{if(!h.closest('.pin'))gsap.from(h,{y:70,opacity:0,duration:
 gsap.from('#lanyard',{y:-220,rotation:-14,duration:1.6,ease:'elastic.out(1,.4)',scrollTrigger:{trigger:'#about',start:'top 70%'}});
 $$('.steps .big').forEach(w=>gsap.from(w,{xPercent:-18,opacity:.1,ease:'none',scrollTrigger:{trigger:w,start:'top bottom',end:'top 55%',scrub:true}}));
 [['.hats button','.hats'],['details','#services'],['.receipts button','.receipts']].forEach(([s,t])=>gsap.from(s,{y:50,opacity:0,stagger:.08,clearProps:'transform,opacity',scrollTrigger:{trigger:t,start:'top 85%'}}));
+/* AI section scroll motion (scrubbed): heading words rise, flow steps light up in order, tool cards drift at different speeds */
+{const hd=document.querySelector('.lai h2');
+ hd.innerHTML=hd.textContent.trim().split(/\s+/).map(w=>'<span style="display:inline-block;overflow:hidden;vertical-align:top"><span class="w" style="display:inline-block">'+w+'</span></span>').join(' ');
+ gsap.from('.lai h2 .w',{yPercent:110,rotate:6,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.lai h2',start:'top 88%',end:'top 55%',scrub:.6}});
+ const fl=$$('.lai-node'),ar=$$('.lai-flow>i');
+ gsap.set(ar,{opacity:.25,x:-6});
+ const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.lai-flow',start:'top 75%',end:'bottom 35%',scrub:.5}});
+ fl.forEach((n,i)=>{tl.to(n,{backgroundColor:'#ff3d2e',color:'#0a0a0a',borderColor:'#ff3d2e',y:-8,duration:1},i*1.2);
+  tl.to(n.querySelector('b'),{color:'#0a0a0a',duration:1},i*1.2);tl.to(n.querySelector('small'),{color:'#3a0a08',duration:1},i*1.2);
+  if(ar[i])tl.to(ar[i],{opacity:1,x:0,duration:.8},i*1.2+.6);
+  if(i<fl.length-1){tl.to(n,{backgroundColor:'#111',color:'#fff',borderColor:'#262626',y:0,duration:1},i*1.2+1.4);tl.to(n.querySelector('b'),{color:'#ff3d2e',duration:1},i*1.2+1.4);tl.to(n.querySelector('small'),{color:'#a8a7a0',duration:1},i*1.2+1.4)}});
+ $$('.lai .tool').forEach((t,i)=>gsap.fromTo(t,{y:i%2?60:20},{y:i%2?-10:-40,ease:'none',scrollTrigger:{trigger:'.lai-cols',start:'top bottom',end:'bottom top',scrub:true}}));
+ gsap.fromTo('.lai-cols .uses',{y:30},{y:-20,ease:'none',scrollTrigger:{trigger:'.lai-cols',start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.fromTo('.lai-btn',{scale:.8},{scale:1,ease:'none',scrollTrigger:{trigger:'.lai-cta',start:'top 100%',end:'top 70%',scrub:true}});}
 /* AI section reveals, like the live site: heading words/paras rise, steps and tools pop, uses slide in */
-[['.lai-head p,.lai .uses h3,.lai .tools h3,.lai-flow,.lai-cta',{y:34,opacity:0}],['.lai-node,.lai .tool',{scale:.85,rotate:-2,opacity:0}],['.lai .use',{x:-40,opacity:0}]].forEach(([s,v])=>$$(s).forEach((e,i)=>gsap.from(e,{...v,duration:.7,delay:(i%4)*.08,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 90%'}})));
+[['.lai-head p,.lai .uses h3,.lai .tools h3',{y:34,opacity:0}],['.lai .use',{x:-40,opacity:0}]].forEach(([s,v])=>$$(s).forEach((e,i)=>gsap.from(e,{...v,duration:.7,delay:(i%4)*.08,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 90%'}})));
 $$('.stats b').forEach(b=>{const o={v:0},suffix=b.textContent.replace(/\d+/,'');gsap.to(o,{v:+b.dataset.n,duration:1.4,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v)+suffix,scrollTrigger:{trigger:b,start:'top 90%'}})});
 gsap.fromTo('#xp',{'--xp':0},{'--xp':1,ease:'none',scrollTrigger:{trigger:'#xp',start:'top 70%',end:'bottom 70%',scrub:true}});
 gsap.from('footer .big',{yPercent:60,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
