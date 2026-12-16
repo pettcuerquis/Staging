@@ -78,10 +78,15 @@ header .btn{padding:9px 18px}
 .sub{color:var(--mute);font-size:.9rem}
 
 /* ribbons */
-.ribbons{background:linear-gradient(#0000 62%,var(--ink) 62%);height:150px;position:relative;z-index:2;margin-top:-75px;overflow:hidden}
-.rib{position:absolute;left:-5%;width:110%;top:52px;white-space:nowrap;overflow:hidden;padding:11px 0;font:800 1.25rem var(--d);text-transform:uppercase;background:var(--ink);color:var(--paper);rotate:-3deg}
-.rib+.rib{rotate:3deg;background:var(--lime);color:var(--ink)}
-.rib span{display:inline-block;animation:slide 28s linear infinite}
+.ribbons{background:linear-gradient(#0000 40%,var(--ink) 40%);height:215px;position:relative;z-index:2;margin-top:-85px;overflow:hidden}
+.ribbons::before{content:'';position:absolute;inset:auto 0 0;height:60%;background:radial-gradient(ellipse at 50% 0,#2a1210 0,#0000 70%);pointer-events:none}
+.ribbons i{position:absolute;color:var(--lime);font-style:normal;font-size:1.1rem;z-index:0}
+.rib{position:absolute;left:-6%;width:112%;top:100px;white-space:nowrap;overflow:hidden;padding:15px 0;font:800 clamp(1.3rem,2.6vw,2.1rem) var(--d);letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(180deg,#fff,#e9e7df);color:var(--ink);rotate:4deg;box-shadow:0 14px 30px #0008;z-index:1}
+.rib+.rib{rotate:-4deg;background:linear-gradient(180deg,#d4160d,#8f0d08);color:#fff;z-index:2;top:78px;box-shadow:0 16px 34px #000a}
+.rib b{color:var(--ink)}
+.rib em{font-style:normal;color:var(--lime);margin:0 .5em}
+.rib+.rib em{color:var(--ink)}
+.rib span{display:inline-block;animation:slide 32s linear infinite}
 .rib+.rib span{animation-direction:reverse}
 @keyframes slide{to{transform:translateX(-50%)}}
 
@@ -377,8 +382,9 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 </section>
 
 <div class="ribbons" aria-hidden="true">
-<div class="rib"><span>Strategy ✦ Design ✦ Build ✦ Automate ✦ WordPress ✦ GoHighLevel ✦ Strategy ✦ Design ✦ Build ✦ Automate ✦ WordPress ✦ GoHighLevel ✦ &nbsp;</span></div>
-<div class="rib"><span>Front-end developer ✦ Funnels that book calls ✦ AI automations ✦ Front-end developer ✦ Funnels that book calls ✦ AI automations ✦ &nbsp;</span></div>
+<i style="left:12%;top:40px">✦</i><i style="left:46%;bottom:22px">✦</i><i style="left:78%;bottom:48px">✦</i>
+<div class="rib"><span>Strategy <em>✦</em> Design <em>✦</em> Build <em>✦</em> Automate <em>✦</em> WordPress <em>✦</em> GoHighLevel <em>✦</em> Strategy <em>✦</em> Design <em>✦</em> Build <em>✦</em> Automate <em>✦</em> WordPress <em>✦</em> GoHighLevel <em>✦</em> &nbsp;</span></div>
+<div class="rib"><span>Front-end developer <em>✦</em> Funnels that <b>book calls</b> <em>✦</em> AI automations <em>✦</em> Websites that <b>sell</b> <em>✦</em> Front-end developer <em>✦</em> Funnels that <b>book calls</b> <em>✦</em> AI automations <em>✦</em> Websites that <b>sell</b> <em>✦</em> &nbsp;</span></div>
 </div>
 
 <section class="pin think dark" id="think" style="--len:320vh"><div class="stick">
