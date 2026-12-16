@@ -172,8 +172,11 @@ header .btn{padding:10px 20px}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px var(--pad) 0}
 .tabs button,.opts button{background:none;border:1px solid currentColor;border-radius:12px;padding:8px 16px;font-weight:600}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.flow3d{position:relative;height:min(440px,52vh);perspective:1400px;margin-top:22px;touch-action:pan-y}
-.card{position:absolute;left:50%;top:0;width:min(330px,70vw);height:100%;margin-left:calc(min(330px,70vw)/-2);background:var(--ink);color:var(--paper);border-radius:18px;overflow:hidden;text-align:left;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s;box-shadow:0 24px 44px rgba(0,0,0,.3)}
+.flow3d{position:relative;height:min(440px,52vh);margin-top:26px;touch-action:pan-y}
+.dots{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap;padding:0 var(--pad)}
+.dots i{width:12px;height:12px;border-radius:99px;background:#0e0a0a33;cursor:pointer;transition:width .4s cubic-bezier(.3,1.3,.5,1),background .3s}
+.dots i.on{width:44px;background:var(--lime)}
+.card{position:absolute;left:50%;top:0;width:min(400px,74vw);height:100%;margin-left:calc(min(400px,74vw)/-2);transform-origin:50% 150%;background:var(--ink);color:var(--paper);border-radius:18px;overflow:hidden;text-align:left;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s;box-shadow:0 24px 44px rgba(0,0,0,.3)}
 .card img{width:100%;height:calc(100% - 112px);object-fit:cover;object-position:top;transition:object-position 3s linear}
 .card.cur img:hover{object-position:bottom}
 .card div{padding:12px 16px;position:relative}
@@ -460,6 +463,7 @@ var last=-1;(function f(t){var k=Math.min(1,(t-s)/800),p=ld?k:Math.min(k,.9),n=M
 <h2>work that does <em>its job.</em></h2>
 <div class="tabs" id="tabs"></div>
 <div class="flow3d" id="flow3d"></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
 <div class="nav"><button id="prev" aria-label="Previous project">←</button><span id="idx" aria-live="polite"></span><button id="next" aria-label="Next project">→</button></div>
 <p class="hint">SCROLL TO FLIP THROUGH THE WORK</p>
 </div></section>
@@ -589,10 +593,10 @@ QUOTES.forEach((q,i)=>{const b=el('button',{},el('q',{textContent:q.q}),el('smal
 
 /* work coverflow */
 let list=WORK,cur=0;
-function lay(){$$('.card').forEach((c,i)=>{const d=i-cur,a=Math.abs(d),s=Math.sign(d);c.style.transform=`translateX(${d*(a>1?48:56)+s*8}%) translateZ(${-a*150}px) rotateY(${-s*Math.min(a,1)*38}deg)`;c.style.opacity=a>3?0:1;c.style.visibility=a>3?'hidden':'';c.style.zIndex=50-a;c.classList.toggle('cur',!d)});
-$('#idx').textContent=String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0')}
+function lay(){$$('.card').forEach((c,i)=>{const d=i-cur,a=Math.abs(d),s=Math.sign(d);c.style.transform=`translateX(${d*34}%) rotate(${d*8}deg) scale(${Math.max(.8,1-a*.04)})`;c.style.filter=d?`brightness(${Math.max(.45,.82-a*.1)})`:'none';c.style.opacity=a>3?0:1;c.style.visibility=a>3?'hidden':'';c.style.zIndex=50-a;c.classList.toggle('cur',!d)});
+$('#idx').textContent=String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i===cur))}
 function deck(kind){list=kind==='All'?WORK:WORK.filter(w=>w.kind===kind);cur=0;
-$('#flow3d').replaceChildren(...list.map((w,i)=>{const c=el('article',{className:'card'},el('img',{src:w.img,alt:w.name+' screenshot',loading:'lazy'}),el('div',{},el('b',{textContent:w.name}),el('small',{textContent:w.desc})),el('a',{href:w.url,target:'_blank',rel:'noopener',ariaLabel:'Visit '+w.name}));c.onclick=()=>pick(i);return c}));lay()}
+$('#flow3d').replaceChildren(...list.map((w,i)=>{const c=el('article',{className:'card'},el('img',{src:w.img,alt:w.name+' screenshot',loading:'lazy'}),el('div',{},el('b',{textContent:w.name}),el('small',{textContent:w.desc})),el('a',{href:w.url,target:'_blank',rel:'noopener',ariaLabel:'Visit '+w.name}));c.onclick=()=>pick(i);return c}));$('#dots').replaceChildren(...list.map((w,i)=>{const d=el('i',{});d.onclick=()=>pick(i);return d}));lay()}
 function pick(i){i=Math.max(0,Math.min(list.length-1,i));
 const st=motion&&ScrollTrigger.getById('work');
 if(st&&st.isActive&&list.length>1){const y=st.start+(st.end-st.start)*i/(list.length-1);lenis?lenis.scrollTo(y):scrollTo(0,y)}
